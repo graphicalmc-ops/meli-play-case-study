@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meli Play — Mi Círculo · Case Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-base:#08010F; --bg-surface:rgba(31,31,38,0.70); --bg-surface-solid:#1F1F26;
+  --bg-elevated:#26262E; --primary:#2F00FF; --primary-light:#6644FF;
+  --secondary:#FFD84D; --tertiary:#6703C4; --tertiary-light:#9B3FE8;
+  --text-primary:#F0F0F5; --text-secondary:#8B8FA8; --text-muted:#4A4D6A;
+  --border-subtle:rgba(255,255,255,0.05); --border-mid:rgba(255,255,255,0.10);
+  --btn-sec-stroke:#99907A; --btn-sec-text:#D0C6AE; --btn-sec-bg:rgba(255,255,255,0.05);
+  --gradient-cta:linear-gradient(135deg,#2F00FF 0%,#6703C4 100%);
+  --font:'Inter',sans-serif; --radius-sm:8px; --radius-md:12px; --radius-lg:16px; --radius-xl:24px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg-base);color:var(--text-primary);font-family:var(--font);font-size:16px;line-height:1.7;overflow-x:hidden;}
+::selection{background:rgba(47,0,255,0.3);color:var(--text-primary);}
+::-webkit-scrollbar{width:4px;} ::-webkit-scrollbar-track{background:var(--bg-base);}
+::-webkit-scrollbar-thumb{background:var(--text-muted);border-radius:2px;}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 48px;height:60px;background:rgba(8,1,15,0.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--border-subtle);}
+.nav-logo{font-family:var(--font);font-size:15px;font-weight:700;color:var(--text-primary);text-decoration:none;}
+.nav-logo span{background:var(--gradient-cta);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.nav-links{display:flex;gap:28px;list-style:none;}
+.nav-links a{font-size:13px;color:var(--text-muted);text-decoration:none;transition:color 0.2s;}
+.nav-links a:hover{color:var(--text-primary);}
+.nav-figma-links{display:flex;gap:8px;}
+.figma-link{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;padding:6px 12px;border-radius:20px;text-decoration:none;border:1px solid var(--border-mid);color:var(--text-secondary);transition:all 0.2s;background:var(--bg-surface);}
+.figma-link:hover{border-color:rgba(47,0,255,0.4);color:var(--text-primary);}
+section{padding:120px 48px;max-width:1080px;margin:0 auto;}
+.section-label{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:0.12em;color:var(--text-muted);margin-bottom:16px;display:flex;align-items:center;gap:10px;}
+.section-label::before{content:'';display:block;width:24px;height:1px;background:var(--text-muted);}
+h2{font-size:clamp(28px,4vw,42px);font-weight:700;letter-spacing:-0.5px;line-height:1.15;color:var(--text-primary);margin-bottom:16px;}
+h3{font-size:18px;font-weight:600;letter-spacing:-0.3px;color:var(--text-primary);margin-bottom:8px;}
+p{color:var(--text-secondary);font-size:15px;line-height:1.8;}
+.divider{width:100%;height:1px;background:var(--border-subtle);}
+#hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:0 48px;max-width:100%;}
+.hero-bg{position:absolute;inset:0;pointer-events:none;}
+.blob1{position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:800px;height:600px;background:radial-gradient(ellipse,rgba(47,0,255,0.18) 0%,transparent 70%);}
+.blob2{position:absolute;bottom:-100px;right:-100px;width:500px;height:500px;background:radial-gradient(ellipse,rgba(103,3,196,0.14) 0%,transparent 70%);}
+.blob3{position:absolute;top:40%;left:-100px;width:400px;height:400px;background:radial-gradient(ellipse,rgba(47,0,255,0.06) 0%,transparent 70%);}
+.hero-inner{position:relative;z-index:1;max-width:1080px;margin:0 auto;width:100%;padding-top:80px;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;background:rgba(47,0,255,0.1);border:1px solid rgba(47,0,255,0.25);border-radius:20px;font-size:12px;font-weight:500;color:#6644FF;margin-bottom:32px;animation:fadeUp 0.6s ease both;}
+.hero-title{font-size:clamp(48px,7vw,88px);font-weight:800;letter-spacing:-2px;line-height:1.0;color:var(--text-primary);margin-bottom:8px;animation:fadeUp 0.6s ease 0.1s both;}
+.grad{background:var(--gradient-cta);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-sub{font-size:clamp(32px,5vw,56px);font-weight:700;letter-spacing:-1px;line-height:1.1;color:var(--text-secondary);margin-bottom:32px;animation:fadeUp 0.6s ease 0.15s both;}
+.hero-desc{font-size:17px;color:var(--text-secondary);line-height:1.7;max-width:560px;margin-bottom:48px;animation:fadeUp 0.6s ease 0.2s both;}
+.hero-meta{display:flex;gap:32px;flex-wrap:wrap;animation:fadeUp 0.6s ease 0.25s both;}
+.hmi{display:flex;flex-direction:column;gap:3px;}
+.hml{font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-muted);font-weight:500;}
+.hmv{font-size:14px;color:var(--text-secondary);}
+.t-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;}
+.t-card{background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);padding:28px;position:relative;transition:border-color 0.2s,transform 0.2s;backdrop-filter:blur(8px);}
+.t-card:hover{border-color:rgba(47,0,255,0.2);transform:translateY(-2px);}
+.t-card::before{content:'"';position:absolute;top:20px;right:24px;font-size:64px;line-height:1;color:rgba(255,255,255,0.04);font-weight:800;}
+.t-quote{font-size:14px;color:var(--text-secondary);line-height:1.7;font-style:italic;margin-bottom:20px;}
+.t-quote em{font-style:normal;color:var(--text-primary);font-weight:500;}
+.t-author{display:flex;align-items:center;gap:10px;}
+.t-av{width:36px;height:36px;border-radius:50%;background:var(--gradient-cta);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#fff;flex-shrink:0;}
+.t-name{font-size:13px;font-weight:500;color:var(--text-primary);}
+.t-age{font-size:12px;color:var(--text-muted);}
+.pain-box{margin-top:48px;padding:32px 40px;background:linear-gradient(135deg,rgba(47,0,255,0.06),rgba(103,3,196,0.06));border:1px solid rgba(47,0,255,0.15);border-radius:var(--radius-xl);display:flex;align-items:flex-start;gap:24px;}
+.pain-metric{font-size:56px;font-weight:800;line-height:1;background:var(--gradient-cta);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;flex-shrink:0;}
+.bm-wrap{margin-top:48px;overflow-x:auto;border-radius:var(--radius-lg);border:1px solid var(--border-subtle);}
+.bm-table{width:100%;border-collapse:collapse;font-size:13px;}
+.bm-table th{padding:14px 16px;text-align:center;background:var(--bg-surface-solid);color:var(--text-muted);font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;border-bottom:1px solid var(--border-subtle);}
+.bm-table th:first-child{text-align:left;}
+.bm-table td{padding:12px 16px;text-align:center;border-bottom:1px solid var(--border-subtle);color:var(--text-secondary);}
+.bm-table td:first-child{text-align:left;font-weight:500;color:var(--text-primary);font-size:12px;}
+.bm-table tr:last-child td{border-bottom:none;}
+.bm-table tr:hover td{background:rgba(255,255,255,0.02);}
+.col-meli{background:rgba(47,0,255,0.05);}
+.dy{color:#1D9E75;font-size:16px;} .dp{color:var(--secondary);font-size:14px;} .dn{color:var(--text-muted);font-size:16px;}
+.gap-box{margin-top:32px;padding:20px 24px;background:linear-gradient(135deg,rgba(29,158,117,0.06),rgba(29,158,117,0.02));border:1px solid rgba(29,158,117,0.2);border-radius:var(--radius-lg);font-size:14px;color:var(--text-secondary);}
+.gap-box strong{color:#1D9E75;font-weight:500;}
+.valor-wrap{margin-top:48px;border-radius:var(--radius-xl);overflow:hidden;border:1px solid var(--border-subtle);}
+.valor-wrap img{width:100%;display:block;}
+.img-ph{width:100%;height:400px;background:var(--bg-surface-solid);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;border:2px dashed var(--border-mid);border-radius:var(--radius-xl);}
+.img-ph span{font-size:13px;color:var(--text-muted);font-weight:500;}
+.img-ph small{font-size:11px;color:var(--text-muted);}
+.p-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;}
+.p-card{background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);padding:28px;transition:border-color 0.2s,transform 0.2s;backdrop-filter:blur(8px);}
+.p-card:hover{border-color:rgba(47,0,255,0.2);transform:translateY(-2px);}
+.p-icon{width:44px;height:44px;border-radius:var(--radius-md);background:var(--gradient-cta);display:flex;align-items:center;justify-content:center;margin-bottom:16px;font-size:20px;}
+.p-tag{display:inline-block;font-size:10px;font-weight:500;padding:3px 9px;border-radius:20px;margin-top:12px;background:rgba(47,0,255,0.1);color:#6644FF;border:1px solid rgba(47,0,255,0.2);}
+.d-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;}
+.d-card{background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);padding:28px;backdrop-filter:blur(8px);}
+.d-tag{display:inline-block;font-size:10px;font-weight:500;padding:3px 9px;border-radius:20px;margin-bottom:14px;}
+.dt-p{background:rgba(47,0,255,0.1);color:#6644FF;border:1px solid rgba(47,0,255,0.2);}
+.dt-y{background:rgba(255,216,77,0.1);color:#CC9F00;border:1px solid rgba(255,216,77,0.2);}
+.dt-t{background:rgba(29,158,117,0.1);color:#1D9E75;border:1px solid rgba(29,158,117,0.2);}
+.d-quote{font-size:13px;color:var(--text-muted);font-style:italic;line-height:1.6;margin-top:12px;padding-top:12px;border-top:1px solid var(--border-subtle);}
+.ul{color:#6644FF;font-style:normal;font-weight:500;}
+.proc-wrap,.alta-wrap{margin-top:48px;border-radius:var(--radius-xl);overflow:hidden;border:1px solid var(--border-subtle);}
+.proc-wrap img,.alta-wrap img{width:100%;display:block;}
+.proto-wrap{margin-top:48px;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start;}
+.gif-box{border-radius:var(--radius-xl);overflow:hidden;border:1px solid var(--border-subtle);background:var(--bg-surface-solid);aspect-ratio:9/19;display:flex;align-items:center;justify-content:center;}
+.gif-box img{width:100%;height:100%;object-fit:cover;display:block;}
+.gif-ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:40px;text-align:center;}
+.play-btn{width:64px;height:64px;border-radius:50%;background:var(--gradient-cta);display:flex;align-items:center;justify-content:center;margin-bottom:8px;}
+.p-notes{display:flex;flex-direction:column;gap:14px;}
+.p-note{background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);padding:20px 24px;backdrop-filter:blur(8px);}
+.p-note h4{font-size:15px;font-weight:600;color:var(--text-primary);margin-bottom:6px;}
+.p-note p{font-size:13px;}
+.sg-sub{margin-bottom:64px;}
+.sg-tt{font-size:11px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:24px;padding-bottom:12px;border-bottom:1px solid var(--border-subtle);}
+.c-grid{display:flex;flex-wrap:wrap;gap:32px;}
+.cgl{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-muted);margin-bottom:10px;}
+.csr{display:flex;gap:10px;}
+.cs{display:flex;flex-direction:column;gap:5px;cursor:pointer;}
+.sr{width:72px;height:72px;border-radius:var(--radius-md);border:1px solid rgba(255,255,255,0.08);transition:transform 0.15s;}
+.cs:hover .sr{transform:scale(1.05);}
+.sn{font-size:11px;font-weight:500;color:var(--text-primary);}
+.sh{font-size:10px;color:var(--text-muted);font-family:monospace;}
+.g-swatches{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px;}
+.g-sw{border-radius:var(--radius-lg);padding:20px 28px;height:88px;min-width:240px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;}
+.g-sn{font-size:12px;font-weight:600;color:rgba(255,255,255,0.9);}
+.g-st{font-size:10px;color:rgba(255,255,255,0.5);font-family:monospace;}
+.ty-rows{display:flex;flex-direction:column;}
+.ty-row{display:grid;grid-template-columns:160px 1fr 220px;gap:24px;align-items:center;padding:18px 0;border-bottom:1px solid var(--border-subtle);}
+.ty-row:last-child{border-bottom:none;}
+.ty-lc{font-size:11px;color:var(--text-muted);font-weight:500;}
+.ty-mt{font-size:11px;color:var(--text-muted);text-align:right;line-height:1.6;}
+.comp-row{display:flex;gap:32px;flex-wrap:wrap;align-items:flex-start;margin-top:32px;}
+.comp-demo{display:flex;flex-direction:column;gap:12px;align-items:flex-start;}
+.comp-lbl{font-size:11px;color:var(--text-muted);font-weight:500;text-transform:uppercase;letter-spacing:0.08em;}
+.btn-p{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;background:var(--gradient-cta);border:none;border-radius:var(--radius-lg);color:white;font-family:var(--font);font-size:15px;font-weight:600;cursor:pointer;}
+.btn-s{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;background:var(--btn-sec-bg);border:1px solid var(--btn-sec-stroke);border-radius:var(--radius-lg);color:var(--btn-sec-text);font-family:var(--font);font-size:15px;font-weight:500;cursor:pointer;}
+.rec-card{background:var(--bg-surface-solid);border-radius:var(--radius-lg);padding:20px;display:flex;gap:16px;max-width:480px;border:1px solid var(--border-subtle);}
+.rec-poster{width:100px;height:130px;border-radius:var(--radius-md);flex-shrink:0;object-fit:cover;}
+.rec-right{flex:1;display:flex;flex-direction:column;gap:6px;}
+.rec-sr{display:flex;align-items:center;gap:8px;}
+.rec-av{width:28px;height:28px;border-radius:50%;flex-shrink:0;border:1px solid rgba(255,255,255,0.12);}
+.rec-sl{font-size:13px;font-weight:600;color:var(--text-primary);}
+.rec-ts{font-size:12px;color:var(--text-muted);margin-left:auto;}
+.rec-tl{font-size:28px;font-weight:700;color:var(--text-primary);letter-spacing:-0.5px;line-height:1.15;}
+.rec-gr{display:flex;align-items:center;gap:8px;}
+.rec-age{display:inline-flex;align-items:center;padding:2px 8px;background:rgba(255,255,255,0.1);border-radius:6px;font-size:12px;font-weight:500;color:var(--text-secondary);}
+.rec-gn{font-size:14px;color:var(--text-secondary);}
+.rec-ctas{display:flex;gap:10px;margin-top:4px;}
+.rec-cp{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;background:var(--gradient-cta);border:none;border-radius:var(--radius-md);color:white;font-family:var(--font);font-size:14px;font-weight:600;cursor:pointer;}
+.rec-cs{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;background:var(--btn-sec-bg);border:1px solid var(--btn-sec-stroke);border-radius:var(--radius-md);color:var(--btn-sec-text);font-family:var(--font);font-size:14px;font-weight:500;cursor:pointer;}
+.b-count{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--secondary);color:#1A1400;font-size:12px;font-weight:700;}
+.b-nuevo{display:inline-flex;align-items:center;padding:4px 10px;background:#1A1400;border-radius:20px;font-size:12px;font-weight:600;color:var(--secondary);}
+.b-large{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;background:rgba(255,255,255,0.08);border-radius:20px;font-size:14px;font-weight:500;color:var(--text-primary);}
+.b-small{display:inline-flex;align-items:center;padding:4px 10px;background:rgba(255,255,255,0.06);border-radius:20px;font-size:12px;font-weight:400;color:var(--text-secondary);}
+.av-row{display:flex;gap:16px;align-items:center;}
+.av-it{display:flex;flex-direction:column;align-items:center;gap:5px;}
+.av-c{width:44px;height:44px;border-radius:50%;background:var(--bg-elevated);border:1px solid var(--border-mid);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--text-secondary);cursor:pointer;transition:transform 0.15s;}
+.av-c:hover{transform:scale(1.1);}
+.av-c.active{border:2px solid var(--primary-light);box-shadow:0 0 0 2px var(--bg-base),0 0 0 4px var(--primary-light);color:white;background:var(--gradient-cta);}
+.av-n{font-size:10px;color:var(--text-muted);}
+.av-add{width:44px;height:44px;border-radius:50%;border:1.5px dashed rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:20px;cursor:pointer;}
+.tools-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px;}
+.tool-card{background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);padding:24px;transition:border-color 0.2s;backdrop-filter:blur(8px);}
+.tool-card:hover{border-color:var(--border-mid);}
+.tn{font-size:15px;font-weight:700;color:var(--text-primary);margin-bottom:4px;}
+.tr{font-size:12px;color:var(--text-muted);margin-bottom:12px;}
+.gem-note{margin-top:32px;padding:24px 28px;background:linear-gradient(135deg,rgba(103,3,196,0.06),rgba(47,0,255,0.06));border:1px solid rgba(103,3,196,0.2);border-radius:var(--radius-lg);font-size:14px;color:var(--text-secondary);line-height:1.8;}
+.gem-note strong{color:var(--tertiary-light);font-weight:500;}
+.learn-box{margin-top:48px;background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:var(--radius-xl);padding:40px;backdrop-filter:blur(8px);}
+.learn-quotes{display:flex;flex-direction:column;gap:16px;margin-top:20px;}
+.lq{padding:20px 24px;background:rgba(47,0,255,0.05);border-left:3px solid var(--primary-light);border-radius:0 var(--radius-md) var(--radius-md) 0;}
+.lq p{font-size:14px;font-style:italic;color:var(--text-secondary);line-height:1.8;}
+.kpi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px;}
+.kpi-card{background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);padding:28px 24px;text-align:center;backdrop-filter:blur(8px);}
+.kv{font-size:40px;font-weight:800;letter-spacing:-1px;margin-bottom:6px;line-height:1;}
+.kl{font-size:13px;color:var(--text-secondary);line-height:1.5;}
+.kdis{margin-top:20px;font-size:12px;color:var(--text-muted);font-style:italic;line-height:1.7;}
+.ns{margin-top:48px;display:flex;flex-direction:column;gap:12px;}
+.ns-item{display:flex;align-items:flex-start;gap:16px;padding:16px 20px;background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);backdrop-filter:blur(8px);}
+.ns-num{font-size:13px;font-weight:700;color:var(--text-muted);min-width:28px;padding-top:2px;}
+.ns-title{font-size:14px;font-weight:500;color:var(--text-primary);margin-bottom:3px;}
+.ns-desc{font-size:13px;color:var(--text-secondary);}
+footer{border-top:1px solid var(--border-subtle);padding:64px 48px;max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-start;gap:40px;}
+.fl h3{font-size:22px;margin-bottom:8px;}
+.fl p{font-size:14px;max-width:380px;}
+.flinks{display:flex;flex-direction:column;gap:10px;align-items:flex-end;}
+.flink{font-size:13px;color:var(--text-muted);text-decoration:none;display:flex;align-items:center;gap:6px;transition:color 0.2s;}
+.flink:hover{color:var(--text-primary);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.fu{opacity:0;transform:translateY(24px);transition:opacity 0.6s ease,transform 0.6s ease;}
+.fu.vis{opacity:1;transform:translateY(0);}
+@media(max-width:768px){
+  nav{padding:0 20px;} .nav-figma-links,.nav-links{display:none;}
+  section{padding:80px 20px;} #hero{padding:0 20px;} .hero-title{font-size:48px;}
+  .t-grid,.p-grid,.d-grid,.tools-grid,.kpi-grid{grid-template-columns:1fr;}
+  .proto-wrap{grid-template-columns:1fr;} .ty-row{grid-template-columns:1fr;}
+  footer{flex-direction:column;} .flinks{align-items:flex-start;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">Meli Play · <span>Mi Círculo</span></a>
+  <ul class="nav-links">
+    <li><a href="#problema">Problema</a></li>
+    <li><a href="#concepto">Concepto</a></li>
+    <li><a href="#diseno">Diseño</a></li>
+    <li><a href="#styleguide">Style Guide</a></li>
+    <li><a href="#impacto">Impacto</a></li>
+  </ul>
+  <div class="nav-figma-links">
+    <a href="https://www.figma.com/design/TFn7nYgj8gYVK01yFsZdO7/Mercado-Play?node-id=37918-400" target="_blank" class="figma-link">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><circle cx="17" cy="17" r="4"/></svg>Wireframes
+    </a>
+    <a href="https://www.figma.com/design/TFn7nYgj8gYVK01yFsZdO7/Mercado-Play?node-id=65-400" target="_blank" class="figma-link">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><circle cx="17" cy="17" r="4"/></svg>Flujo en alta
+    </a>
+    <a href="https://www.figma.com/proto/TFn7nYgj8gYVK01yFsZdO7/Mercado-Play?node-id=37905-514&viewport=235%2C217%2C0.19&t=bqy1fXPfLNXzCOvV-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=37907%3A1310&page-id=37899%3A269" target="_blank" class="figma-link">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>Prototipo
+    </a>
+  </div>
+</nav>
+
+<section id="hero" style="padding-top:0;padding-bottom:0;max-width:100%;">
+  <div class="hero-bg"><div class="blob1"></div><div class="blob2"></div><div class="blob3"></div></div>
+  <div class="hero-inner">
+    <div class="hero-badge">Case Study · Maria Camila Suarez · UX Challenge · Mercado Libre · 2026</div>
+    <h1 class="hero-title">Meli Play</h1>
+    <div class="hero-sub"><span class="grad">Mi Círculo</span></div>
+    <p class="hero-desc">Una propuesta disruptiva para transformar cómo las personas descubren contenido — poniendo a sus amigos y familia como el motor de recomendación más confiable.</p>
+    <div class="hero-meta">
+      <div class="hmi"><span class="hml">Rol</span><span class="hmv">UX / Visual Design</span></div>
+      <div class="hmi"><span class="hml">Plataforma</span><span class="hmv">Mobile · iOS & Android</span></div>
+      <div class="hmi"><span class="hml">Feature</span><span class="hmv">Mi Círculo</span></div>
+      <div class="hmi"><span class="hml">Herramientas</span><span class="hmv">Figma · Stitch · UX Pilot · Gemini · Claude</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="problema">
+  <div class="section-label">01 — El problema</div>
+  <h2>Las mejores recomendaciones viven fuera de la app</h2>
+  <p>En el último mes, la frecuencia de uso de Meli Play cayó un 4%. Al hablar con usuarios, el equipo de Research identificó un patrón claro: las personas no confían en algoritmos ni en críticos anónimos. Confían en su gente.</p>
+  <div class="t-grid">
+    <div class="t-card fu"><p class="t-quote">"Tengo una conversación de WhatsApp conmigo misma para anotar todas las películas que me recomiendan mis compañeros de trabajo, así después puedo verlas en <em>Meli Play</em>."</p><div class="t-author"><div class="t-av">C</div><div><div class="t-name">Carla</div><div class="t-age">21 años · El contenido se pierde fuera de la app</div></div></div></div>
+    <div class="t-card fu"><p class="t-quote">"<em>Nunca me guío por las recomendaciones de los críticos de cine</em> o por las opiniones de quienes no conozco."</p><div class="t-author"><div class="t-av">V</div><div><div class="t-name">Virginia</div><div class="t-age">40 años · Solo confía en su círculo cercano</div></div></div></div>
+    <div class="t-card fu"><p class="t-quote">"La tecnología no es mi fuerte. Cuando abro Meli Play, me gustaría tener <em>un lugar con los contenidos destacados por mi familia</em>."</p><div class="t-author"><div class="t-av">R</div><div><div class="t-name">Roberto</div><div class="t-age">60 años · Necesita simplicidad y confianza</div></div></div></div>
+    <div class="t-card fu"><p class="t-quote">"Mi papá siempre se olvida el nombre de las series que me quiere recomendar, y <em>termino teniendo que buscar en Google</em>."</p><div class="t-author"><div class="t-av">A</div><div><div class="t-name">Andrés</div><div class="t-age">30 años · El proceso de recomendar está roto</div></div></div></div>
+  </div>
+  <div class="pain-box fu">
+    <div class="pain-metric">−4%</div>
+    <div><h3>El patrón detrás de la caída</h3><p>Los cuatro testimonios apuntan al mismo problema: las recomendaciones que importan ocurren <em>fuera</em> de Meli Play. WhatsApp, llamadas, mensajes. La plataforma no tiene un lugar para recibirlas, guardarlas ni actuar sobre ellas.</p></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="benchmark" style="padding-top:80px;">
+  <div class="section-label">02 — Benchmark</div>
+  <h2>Nadie está resolviendo esto</h2>
+  <p>Todas las plataformas tienen funciones para ver juntos, pero ninguna tiene un espacio para recomendar de manera íntima y privada.</p>
+  <div class="bm-wrap fu">
+    <table class="bm-table">
+      <thead><tr><th>Funcionalidad</th><th>Netflix</th><th>Disney+</th><th>Prime</th><th>Spotify</th><th>Letterboxd</th><th class="col-meli">Meli Play</th></tr></thead>
+      <tbody>
+        <tr><td>Watchlist personal</td><td><span class="dy">●</span></td><td><span class="dy">●</span></td><td><span class="dy">●</span></td><td><span class="dy">●</span></td><td><span class="dy">●</span></td><td class="col-meli"><span class="dn">✕</span></td></tr>
+        <tr><td>Recomendar a contacto (in-app)</td><td><span class="dn">✕</span></td><td><span class="dn">✕</span></td><td><span class="dn">✕</span></td><td><span class="dy">●</span></td><td><span class="dp">◐</span></td><td class="col-meli"><span class="dn">✕</span></td></tr>
+        <tr><td>Inbox de recomendaciones recibidas</td><td><span class="dn">✕</span></td><td><span class="dn">✕</span></td><td><span class="dn">✕</span></td><td><span class="dp">◐</span></td><td><span class="dp">◐</span></td><td class="col-meli"><span class="dn">✕</span></td></tr>
+        <tr><td>Estantería compartida con círculo</td><td><span class="dn">✕</span></td><td><span class="dn">✕</span></td><td><span class="dn">✕</span></td><td><span class="dp">◐</span></td><td><span class="dp">◐</span></td><td class="col-meli"><span class="dn">✕</span></td></tr>
+        <tr><td>Señal social en tarjeta de título</td><td><span class="dn">✕</span></td><td><span class="dn">✕</span></td><td><span class="dn">✕</span></td><td><span class="dp">◐</span></td><td><span class="dn">✕</span></td><td class="col-meli"><span class="dn">✕</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="gap-box fu"><strong>Oportunidad:</strong> Meli Play puede ser la primera plataforma de streaming en crear un círculo social íntimo y privado donde las recomendaciones de familia y amigos son ciudadanas de primera clase.</div>
+</section>
+
+<div class="divider"></div>
+
+<section id="concepto" style="padding-top:80px;">
+  <div class="section-label">03 — El concepto</div>
+  <h2>Mi Círculo</h2>
+  <p>No es una red social. Es un espacio íntimo donde las recomendaciones de las personas que importan llegan directamente a tu experiencia de la app.</p>
+  <div class="valor-wrap fu">
+    <img src="./assets/propuesta-valor.png" alt="Propuesta de valor Mi Círculo" onerror="this.parentElement.innerHTML='<div class=\'img-ph\'><div style=\'font-size:32px\'>📱</div><span>Propuesta de valor · Mi Círculo</span><small>Reemplazá con: ./assets/propuesta-valor.png</small></div>'">
+  </div>
+  <div class="p-grid">
+    <div class="p-card fu"><div class="p-icon">📬</div><h3>Inbox de recomendaciones</h3><p style="font-size:13px;">Las recomendaciones llegan como mensajes directos con el nombre del remitente, un mensaje opcional y acción inmediata. Carla ya no necesita el chat de WhatsApp.</p><span class="p-tag">Resuelve a Carla + Andrés</span></div>
+    <div class="p-card fu"><div class="p-icon">📚</div><h3>Estantería compartida</h3><p style="font-size:13px;">Tu círculo tiene una colección común — ves qué guardaron, qué están viendo, qué recomienda cada uno. Tu familia como algoritmo de recomendación.</p><span class="p-tag" style="background:rgba(255,255,255,0.05);color:var(--text-secondary);border-color:var(--border-mid);">Resuelve a Virginia + Roberto</span></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="decisiones" style="padding-top:80px;">
+  <div class="section-label">04 — Decisiones de diseño</div>
+  <h2>Cada decisión tiene un porqué</h2>
+  <p>Las elecciones visuales y de experiencia no son estéticas aisladas — cada una responde a un dolor identificado, un comportamiento observado o una intención de diferenciación.</p>
+  <div class="d-grid">
+    <div class="d-card fu">
+      <span class="d-tag dt-p">Dark mode premium</span>
+      <h3>Oscuro, pero cercano</h3>
+      <p style="font-size:13px;line-height:1.8;">El dark mode no es una tendencia — es una decisión de contexto. El streaming se consume de noche, en el sofá, con las luces bajas. A diferencia de Netflix (frío, corporativo) o Disney+ (plano), el fondo de Meli Play tiene profundidad: capas de gradientes violeta sobre el base #08010F crean una sensación de espacio y calidez. No es una pantalla negra con texto. Es una atmósfera.</p>
+      <div class="d-quote"><span class="ul">Roberto, 60</span> necesitaba algo familiar y accesible. Un dark mode cálido — nunca frío ni intimidante — fue la respuesta.</div>
+    </div>
+    <div class="d-card fu">
+      <span class="d-tag dt-y">Amarillo como identidad ML</span>
+      <h3>El #FFD84D vale porque es reconocible</h3>
+      <p style="font-size:13px;line-height:1.8;">El amarillo de Mercado Libre es reconocible en toda Latinoamérica — el color que millones asocian con confianza y la marca que los acompaña en su vida cotidiana. En Meli Play ese peso cultural se traslada al entretenimiento: aparece en el badge de no leídos y en el indicador de navegación activo. Su función no es decorativa — es un ancla de identidad. Cuando el usuario ve ese amarillo, sabe que está en el ecosistema ML.</p>
+      <div class="d-quote">El amarillo no necesita explicación. En Colombia, en Argentina, en México — todo el mundo sabe qué es ese color.</div>
+    </div>
+    <div class="d-card fu">
+      <span class="d-tag dt-p">Gradiente como acción</span>
+      <h3>El violeta solo aparece cuando hay algo que hacer</h3>
+      <p style="font-size:13px;line-height:1.8;">El gradiente primario (#2F00FF → #6703C4) se usa únicamente en CTAs, estados activos y la barra de progreso. Su escasez es intencional: cuando aparece, el usuario sabe que puede hacer algo. Ver ahora. Recomendar. Enviar. El violeta profundo es disruptivo y diferenciador — rompe con el rojo de Netflix, el azul de Prime, el royal blue de Disney+. Una identidad de acción propia.</p>
+      <div class="d-quote"><span class="ul">Carla, 21</span> quería guardar recomendaciones dentro de la app. El CTA claro y consistente hace que esa acción sea obvia.</div>
+    </div>
+    <div class="d-card fu">
+      <span class="d-tag dt-t">Profundidad y capas</span>
+      <h3>Elevación que comunica jerarquía</h3>
+      <p style="font-size:13px;line-height:1.8;">El sistema de elevación tiene tres niveles definidos: background base (#08010F), superficie de cards (#1F1F26 al 70% de opacidad con backdrop blur) y cards elevadas (#26262E). Esta profundidad comunica jerarquía de contenido de manera inmediata — el usuario distingue de un vistazo qué es fondo, qué es superficie interactiva y qué está en primer plano, sin bordes gruesos ni sombras agresivas.</p>
+      <div class="d-quote"><span class="ul">Andrés, 30</span>: el proceso de recibir una recomendación estaba roto. La jerarquía visual clara hace que lo nuevo e importante sea inmediatamente identificable.</div>
+    </div>
+    <div class="d-card fu">
+      <span class="d-tag dt-t">Lenguaje colombiano</span>
+      <h3>El tono importa tanto como el diseño</h3>
+      <p style="font-size:13px;line-height:1.8;">Todos los microtextos están escritos en español colombiano coloquial y directo: "¿A quién quieres recomendarle esto?", "Lo que recomienda tu círculo", "Seguir viendo". No "Recomendar a un amigo". No "Continue watching". El lenguaje nativo latinoamericano no es un detalle — es lo que hace que la app se sienta propia, no traducida. Cercana, confiable, de acá.</p>
+      <div class="d-quote">Se usó Gemini para generar assets con representación latina: nombres y rasgos que reflejan la diversidad real de Colombia y la región.</div>
+    </div>
+    <div class="d-card fu">
+      <span class="d-tag dt-p">Disruptivo con toque Meli</span>
+      <h3>Nuevo, pero reconocible</h3>
+      <p style="font-size:13px;line-height:1.8;">La propuesta rompe con los patrones visuales del streaming existente — fondo profundo, gradiente violeta como acción, Inter con peso y precisión. Pero nunca pierde el ADN de Mercado Libre: el amarillo como señal de identidad, el lenguaje cercano latinoamericano, la confianza que la marca ya construyó. Disruptivo no significa ajeno. Significa llevar la identidad conocida a un territorio nuevo.</p>
+      <div class="d-quote"><span class="ul">Virginia, 40</span>: nunca se guía por desconocidos. Una app que se siente como Mercado Libre — confiable, clara — ya tiene la mitad del trabajo hecho.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="diseno" style="padding-top:80px;">
+  <div class="section-label">05 — El proceso de diseño</div>
+  <h2>De los dolores al flujo</h2>
+  <p>El proceso arrancó con los testimonios como norte. Los wireframes se generaron en UX Pilot con prompts detallados, iterando hasta que la estructura funcional estuvo clara antes de ir a alta fidelidad.</p>
+  <div class="proc-wrap fu">
+    <img src="./assets/wireframes.png" alt="Wireframes" onerror="this.parentElement.innerHTML='<div class=\'img-ph\' style=\'height:360px\'><div style=\'font-size:32px\'>📐</div><span>Wireframes en baja fidelidad</span><small>./assets/wireframes.png</small></div>'">
+  </div>
+  <div style="margin-top:48px;"><h3>Flujo completo en alta fidelidad</h3><p style="margin-bottom:32px;">Las pantallas conectadas — Home, Mi Círculo (tab Para ti y Estantería), Detalle del título y Sheet Recomendar — diseñadas con el sistema visual completo.</p></div>
+  <div class="alta-wrap fu">
+    <img src="./assets/flujo-alta.png" alt="Flujo en alta" onerror="this.parentElement.innerHTML='<div class=\'img-ph\' style=\'height:480px\'><div style=\'font-size:32px\'>🎨</div><span>Flujo completo en alta fidelidad</span><small>./assets/flujo-alta.png</small></div>'">
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="prototipo" style="padding-top:80px;">
+  <div class="section-label">06 — Prototipo</div>
+  <h2>Interacción real</h2>
+  <p>El flujo principal conecta el Home con Mi Círculo, el detalle del título y el sheet de recomendar.</p>
+  <div class="proto-wrap fu">
+    <div class="gif-box">
+      <img src="./assets/prototipo.gif" alt="Prototipo" onerror="this.parentElement.innerHTML='<div class=\'gif-ph\'><div class=\'play-btn\'><svg width=\'24\' height=\'24\' viewBox=\'0 0 24 24\' fill=\'white\'><polygon points=\'5 3 19 12 5 21 5 3\'/></svg></div><span style=\'font-size:13px;color:var(--text-muted);font-weight:500\'>GIF del prototipo</span><span style=\'font-size:11px;color:var(--text-muted);text-align:center\'>./assets/prototipo.gif</span></div>'">
+    </div>
+    <div class="p-notes">
+      <div class="p-note"><h4>Flujo 1 — Recibir y ver</h4><p>Home → tap en card de recomendación → Detalle del título con señal social → "Ver gratis".</p></div>
+      <div class="p-note"><h4>Flujo 2 — Recomendar</h4><p>Detalle del título → tap "Recomendar" → Sheet → avatar picker → mensaje opcional → enviar.</p></div>
+      <div class="p-note"><h4>Flujo 3 — Explorar</h4><p>Mi Círculo → tab "Para ti" → filter por persona → tap poster → Detalle → "Ver gratis".</p></div>
+      <div class="p-note"><h4>Prototipo completo</h4><p><a href="https://www.figma.com/proto/TFn7nYgj8gYVK01yFsZdO7/Mercado-Play?node-id=37905-514&viewport=235%2C217%2C0.19&t=bqy1fXPfLNXzCOvV-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=37907%3A1310&page-id=37899%3A269" target="_blank" style="color:var(--primary-light);text-decoration:none;font-weight:500;">→ Ver prototipo en Figma</a></p></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="styleguide" style="padding-top:80px;">
+  <div class="section-label">07 — Style Guide</div>
+  <h2>Style Guide</h2>
+  <p>Todos los tokens, componentes y decisiones visuales renderizados en el browser — exactamente como están en Figma.</p>
+
+  <div class="sg-sub" style="margin-top:48px;">
+    <div class="sg-tt">Paleta de color</div>
+    <div class="c-grid">
+      <div><div class="cgl">Primary</div><div class="csr">
+        <div class="cs"><div class="sr" style="background:#2F00FF;"></div><div class="sn">Default</div><div class="sh">#2F00FF</div></div>
+        <div class="cs"><div class="sr" style="background:#6644FF;"></div><div class="sn">Light</div><div class="sh">#6644FF</div></div>
+        <div class="cs"><div class="sr" style="background:#1E00AA;"></div><div class="sn">Dark</div><div class="sh">#1E00AA</div></div>
+      </div></div>
+      <div><div class="cgl">Secondary</div><div class="csr">
+        <div class="cs"><div class="sr" style="background:#FFD84D;"></div><div class="sn">Default</div><div class="sh">#FFD84D</div></div>
+        <div class="cs"><div class="sr" style="background:#FFE980;"></div><div class="sn">Light</div><div class="sh">#FFE980</div></div>
+        <div class="cs"><div class="sr" style="background:#CC9F00;"></div><div class="sn">Dark</div><div class="sh">#CC9F00</div></div>
+      </div></div>
+      <div><div class="cgl">Tertiary</div><div class="csr">
+        <div class="cs"><div class="sr" style="background:#6703C4;"></div><div class="sn">Default</div><div class="sh">#6703C4</div></div>
+        <div class="cs"><div class="sr" style="background:#9B3FE8;"></div><div class="sn">Light</div><div class="sh">#9B3FE8</div></div>
+        <div class="cs"><div class="sr" style="background:#420080;"></div><div class="sn">Dark</div><div class="sh">#420080</div></div>
+      </div></div>
+      <div><div class="cgl">Neutrals</div><div class="csr">
+        <div class="cs"><div class="sr" style="background:#08010F;border:1px solid rgba(255,255,255,0.1)"></div><div class="sn">Base</div><div class="sh">#08010F</div></div>
+        <div class="cs"><div class="sr" style="background:#1F1F26;border:1px solid rgba(255,255,255,0.1)"></div><div class="sn">Surface</div><div class="sh">#1F1F26·70%</div></div>
+        <div class="cs"><div class="sr" style="background:#26262E;border:1px solid rgba(255,255,255,0.1)"></div><div class="sn">Elevated</div><div class="sh">#26262E</div></div>
+        <div class="cs"><div class="sr" style="background:#F0F0F5;"></div><div class="sn">Text P.</div><div class="sh">#F0F0F5</div></div>
+        <div class="cs"><div class="sr" style="background:#8B8FA8;"></div><div class="sn">Text S.</div><div class="sh">#8B8FA8</div></div>
+        <div class="cs"><div class="sr" style="background:#4A4D6A;"></div><div class="sn">Muted</div><div class="sh">#4A4D6A</div></div>
+      </div></div>
+    </div>
+    <div class="g-swatches">
+      <div class="g-sw" style="background:linear-gradient(135deg,#2F00FF,#6703C4);"><div class="g-sn">CTA Primary</div><div class="g-st">gradient/cta-primary</div></div>
+      <div class="g-sw" style="background:linear-gradient(135deg,#6644FF,#9B3FE8);"><div class="g-sn">CTA Hover</div><div class="g-st">gradient/cta-hover</div></div>
+    </div>
+  </div>
+
+  <div class="sg-sub">
+    <div class="sg-tt">Tipografía — Inter</div>
+    <div class="ty-rows">
+      <div class="ty-row"><div class="ty-lc">H1 / Bold</div><div style="font-family:'Inter',sans-serif;font-size:48px;font-weight:700;letter-spacing:0.005em;line-height:1.17;color:var(--text-primary)">Mi Círculo</div><div class="ty-mt">Inter 700 · 48px · LH 56px · LS 0.5%</div></div>
+      <div class="ty-row"><div class="ty-lc">H2 / SemiBold</div><div style="font-family:'Inter',sans-serif;font-size:40px;font-weight:600;letter-spacing:0.005em;line-height:1.2;color:var(--text-primary)">Lo que recomienda tu círculo</div><div class="ty-mt">Inter 600 · 40px · LH 48px · LS 0.5%</div></div>
+      <div class="ty-row"><div class="ty-lc">H3 / Bold</div><div style="font-family:'Inter',sans-serif;font-size:32px;font-weight:700;letter-spacing:-0.008em;line-height:1.25;color:var(--text-primary)">Seguir viendo</div><div class="ty-mt">Inter 700 · 32px · LH 40px · LS −0.8%</div></div>
+      <div class="ty-row"><div class="ty-lc">H4 / SemiBold</div><div style="font-family:'Inter',sans-serif;font-size:24px;font-weight:600;letter-spacing:0.005em;line-height:1.33;color:var(--text-primary)">La Casa de Papel</div><div class="ty-mt">Inter 600 · 24px · LH 32px · LS 0.5%</div></div>
+      <div class="ty-row"><div class="ty-lc">Body L / Medium</div><div style="font-family:'Inter',sans-serif;font-size:16px;font-weight:500;letter-spacing:0.005em;line-height:1.625;color:var(--text-secondary)">Ana te recomienda esta serie</div><div class="ty-mt">Inter 500 · 16px · LH 26px · LS 0.5%</div></div>
+      <div class="ty-row"><div class="ty-lc">Body M / Regular</div><div style="font-family:'Inter',sans-serif;font-size:14px;font-weight:400;letter-spacing:0.005em;line-height:1.57;color:var(--text-secondary)">Drama · Serie · Hace 2 horas</div><div class="ty-mt">Inter 400 · 14px · LH 22px · LS 0.5%</div></div>
+      <div class="ty-row"><div class="ty-lc">Body S / SemiBold</div><div style="font-family:'Inter',sans-serif;font-size:12px;font-weight:600;letter-spacing:0.005em;line-height:1.67;color:var(--text-muted)">NUEVO · +14 · GRATIS</div><div class="ty-mt">Inter 600 · 12px · LH 20px · LS 0.5%</div></div>
+    </div>
+  </div>
+
+  <div class="sg-sub">
+    <div class="sg-tt">Componentes clave</div>
+    <div class="comp-row">
+      <div class="comp-demo"><div class="comp-lbl">CTA Principal</div><button class="btn-p">▶ Ver gratis</button></div>
+      <div class="comp-demo"><div class="comp-lbl">CTA Secundario</div><button class="btn-s">+ Mi Lista</button></div>
+      <div class="comp-demo">
+        <div class="comp-lbl">Badges</div>
+        <div style="display:flex;flex-direction:column;gap:10px;align-items:flex-start;">
+          <span class="b-count">3</span>
+          <span class="b-nuevo">NUEVO</span>
+          <span class="b-large">⭐ Large</span>
+          <span class="b-small">Small</span>
+        </div>
+      </div>
+      <div class="comp-demo">
+        <div class="comp-lbl">Avatar Row</div>
+        <div class="av-row">
+          <div class="av-it"><div class="av-c active">A</div><span class="av-n">Ana</span></div>
+          <div class="av-it"><div class="av-c">R</div><span class="av-n">Roberto</span></div>
+          <div class="av-it"><div class="av-c">P</div><span class="av-n">Papá</span></div>
+          <div class="av-it"><div class="av-add">+</div><span class="av-n">Invitar</span></div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:40px;">
+      <div class="comp-lbl" style="margin-bottom:14px;">Recommendation Card</div>
+      <div class="rec-card">
+        <div class="rec-poster" style="background:linear-gradient(160deg,#3a0808,#8B1010);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.1);font-size:11px;">poster</div>
+        <div class="rec-right">
+          <div class="rec-sr">
+            <div class="rec-av" style="background:linear-gradient(135deg,#C4956A,#8B6542);width:28px;height:28px;border-radius:50%;"></div>
+            <span class="rec-sl">Ana te recomienda</span>
+            <span class="rec-ts">Hace 2h</span>
+          </div>
+          <div class="rec-tl">La Casa de Papel</div>
+          <div class="rec-gr"><span class="rec-age">+14</span><span class="rec-gn">Drama</span></div>
+          <div class="rec-ctas"><button class="rec-cp">▶ Ver gratis</button><button class="rec-cs">+ Mi Lista</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="herramientas" style="padding-top:80px;">
+  <div class="section-label">08 — Herramientas y proceso</div>
+  <h2>Cómo se construyó</h2>
+  <p>El proceso combinó herramientas de AI para acelerar la exploración sin sacrificar las decisiones de diseño. Cada herramienta tuvo un rol específico y deliberado.</p>
+  <div class="tools-grid fu">
+    <div class="tool-card"><div class="tn">UX Pilot</div><div class="tr">Wireframes en baja fidelidad</div><p style="font-size:13px;">Generación de los wireframes conectados con prompts detallados. Autoflow para mostrar las conexiones entre pantallas. Export directo a Figma con capas editables.</p></div>
+    <div class="tool-card"><div class="tn">Google Stitch</div><div class="tr">Exploración visual en alta</div><p style="font-size:13px;">Modo Experimental para explorar la dirección visual usando los wireframes como referencia. Modo Standard para generar las pantallas con export a Figma. Aceleró la exploración de días a horas.</p></div>
+    <div class="tool-card"><div class="tn">Figma</div><div class="tr">Sistema de diseño y entrega</div><p style="font-size:13px;">Refinamiento, componentización y sistema de diseño. Toda la toma de decisiones final — espaciados, jerarquía, variantes — ocurrió acá, con criterio y visión propia.</p></div>
+    <div class="tool-card"><div class="tn">Gemini</div><div class="tr">Generación de assets visuales</div><p style="font-size:13px;">Creación de avatares del círculo con representación latina: nombres y rasgos que reflejan la diversidad real de Colombia y la región, haciendo la app sentirse auténtica.</p></div>
+    <div class="tool-card"><div class="tn">Claude</div><div class="tr">Estrategia, benchmark y co-creación</div><p style="font-size:13px;">Benchmark competitivo, recopilación y estructuración de las decisiones de diseño desde el problema hasta la solución. Organizó el style guide entregándole toda la base de información como input, y participó en la organización del archivo vía Figma MCP. Toda la información del proceso y la propuesta fue estructurada con Claude para generar este case study — un ejemplo de cómo los diseñadores podemos exponer información clara y organizada para trabajar con otros equipos.</p></div>
+    <div class="tool-card"><div class="tn">Figma MCP</div><div class="tr">Co-creación semi-automatizada del style guide</div><p style="font-size:13px;">Conexión directa entre Figma y Claude. Lectura del archivo, extracción de tokens, creación de la página de style guide — reduciendo el trabajo manual sin perder el control sobre las decisiones.</p></div>
+  </div>
+  <div class="gem-note fu"><strong>Sobre el uso de Gemini para assets latinoamericanos:</strong> Una de las decisiones más importantes fue usar Gemini para generar los avatares del círculo con representación latina. Nombres como Ana, Roberto, Andrés y Carla, con rasgos que representan la diversidad de Colombia y la región. Esto no es un detalle cosmético — es lo que hace que el usuario se vea reflejado en la app que está usando.</div>
+  <div class="learn-box fu">
+    <h3>Diseñadores como arquitectos de producto en la era de la AI</h3>
+    <p style="font-size:14px;margin-bottom:0;">El trabajo con herramientas de AI dejó un aprendizaje más importante que cualquier pantalla generada: somos arquitectos de producto. La AI no reemplaza el criterio — lo amplifica cuando hay claridad de intención.</p>
+    <div class="learn-quotes">
+      <div class="lq"><p>"La etapa más importante fue tener un plan sólido. No todo tiene que hacerse manualmente, ni todo tiene que hacerse con AI. La sabiduría está en saber cuándo usar cuál."</p></div>
+      <div class="lq"><p>"El plan es el producto. Las sesiones más productivas empezaron con contexto claro: qué problema, para quién, qué restricciones, cómo se ve el éxito. Los prompts vagos generan resultados vagos. La claridad estratégica amplifica el valor de la AI."</p></div>
+      <div class="lq"><p>"La AI no me reemplazó — me obligó a ser más intencional sobre lo que realmente aporto. Decisiones, criterio, empatía, contexto. Eso es lo que ninguna herramienta genera."</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="impacto" style="padding-top:80px;">
+  <div class="section-label">09 — Impacto esperado</div>
+  <h2>Métricas que importan</h2>
+  <p>Las siguientes son métricas subjetivas que se podrían esperar como resultado de un proceso de implementación real — basadas en los dolores identificados y los patrones de comportamiento observados en usuarios.</p>
+  <div class="kpi-grid fu">
+    <div class="kpi-card"><div class="kv" style="background:var(--gradient-cta);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">+4%</div><div class="kl">Recuperación de frecuencia de uso. Objetivo directo: revertir la caída identificada como punto de partida del challenge.</div></div>
+    <div class="kpi-card"><div class="kv" style="color:#9B3FE8;">3×</div><div class="kl">Mayor probabilidad de ver un título recomendado por alguien del círculo vs. sugerido por el algoritmo. La confianza social supera al motor de recomendación.</div></div>
+    <div class="kpi-card"><div class="kv" style="color:#1D9E75;">↑ Share</div><div class="kl">Aumento en tasa de compartir contenido dentro de la app — métrica clave de activación social del feature Mi Círculo.</div></div>
+  </div>
+  <p class="kdis fu">* Métricas proyectadas con base en los dolores identificados y benchmarks de funcionalidades sociales similares en otras plataformas. Su validación real requeriría un proceso de implementación, testing y seguimiento.</p>
+  <div class="ns fu">
+    <h3 style="font-size:18px;margin-bottom:8px;">Próximos pasos</h3>
+    <div class="ns-item"><div class="ns-num">01</div><div><div class="ns-title">Usability testing con los 4 perfiles</div><div class="ns-desc">Validar el flujo de recomendación con Carla, Virginia, Roberto y Andrés. Medir tiempo para completar tarea y tasa de éxito en el primer uso.</div></div></div>
+    <div class="ns-item"><div class="ns-num">02</div><div><div class="ns-title">A/B test del inbox vs. home integrado</div><div class="ns-desc">Medir si las recomendaciones integradas en el Home generan más engagement que tenerlas solo en la sección Mi Círculo.</div></div></div>
+    <div class="ns-item"><div class="ns-num">03</div><div><div class="ns-title">Funcionalidad "Ver juntos"</div><div class="ns-desc">Una vez establecido el círculo social, el paso natural es habilitar sesiones sincronizadas — que el círculo no solo recomiende, sino que pueda ver el mismo contenido al mismo tiempo desde distintos dispositivos.</div></div></div>
+    <div class="ns-item"><div class="ns-num">04</div><div><div class="ns-title">Expansión de señales sociales al catálogo</div><div class="ns-desc">Llevar las señales del círculo a todo el catálogo — que cualquier título muestre si alguien de tu círculo lo vio o lo recomienda, convirtiendo el descubrimiento pasivo en activo.</div></div></div>
+  </div>
+</section>
+
+<footer>
+  <div class="fl">
+    <h3>Meli Play · <span class="grad">Mi Círculo</span></h3>
+    <p>Un UX Challenge que propone reimaginar el descubrimiento de contenido poniendo a las personas — no a los algoritmos — en el centro de la experiencia.</p>
+  </div>
+  <div class="flinks">
+    <a href="https://www.figma.com/design/TFn7nYgj8gYVK01yFsZdO7/Mercado-Play?node-id=37918-400" target="_blank" class="flink"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><circle cx="17" cy="17" r="4"/></svg>Ver wireframes en Figma</a>
+    <a href="https://www.figma.com/design/TFn7nYgj8gYVK01yFsZdO7/Mercado-Play?node-id=65-400" target="_blank" class="flink"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><circle cx="17" cy="17" r="4"/></svg>Ver flujo en alta en Figma</a>
+    <a href="https://www.figma.com/proto/TFn7nYgj8gYVK01yFsZdO7/Mercado-Play?node-id=37905-514&viewport=235%2C217%2C0.19&t=bqy1fXPfLNXzCOvV-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=37907%3A1310&page-id=37899%3A269" target="_blank" class="flink"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>Ver prototipo interactivo</a>
+    <a href="https://www.figma.com/design/TFn7nYgj8gYVK01yFsZdO7/Mercado-Play" target="_blank" class="flink"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Archivo completo en Figma</a>
+  </div>
+</footer>
+
+<script>
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting){e.target.classList.add('vis');obs.unobserve(e.target);} });
+}, {threshold:0.08});
+document.querySelectorAll('.fu').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
